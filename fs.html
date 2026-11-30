@@ -60,10 +60,13 @@
 </nav>
 <main>
 <h1 class="page-title">FactorialSurvey <span class="muted" style="font-size:1rem;font-weight:600;">Rパッケージ</span></h1>
-<p class="lead"><strong>FactorialSurvey</strong> は、要因サーベイ実験（factorial survey experiment, FSE）のためのRパッケージです。要因サーベイ実験は、条件を組み合わせた仮想の場面（ビネット）を回答者に評価してもらい、選好や行動の意図を測る方法です。D効率的な計画づくりと標本サイズの検討から、推定、支払意思額（WTP）の分析までを一続きで行えます。CRAN（Rの公式のパッケージ公開サイト）から入手できます。</p>
-<div class="notice"><strong>2026年11月20日</strong>　CRANに登録されました（バージョン0.3.0）。<code>install.packages("FactorialSurvey")</code> でインストールできます。→ <a href="fs-update-2026-11.html">11月2日の更新のお知らせ（変更点と使い方）</a></div>
-<div class="btns" style="margin-top:.8rem;">
-<a class="btn" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>
+<p class="lead"><strong>FactorialSurvey</strong> は、要因サーベイ実験（factorial survey experiment, FSE）のためのRパッケージです。要因サーベイ実験は、条件を組み合わせた仮想の場面（ビネット）を回答者に評価してもらい、選好や行動の意図を測る方法です。D効率的な計画づくりと標本サイズの検討から、推定、支払意思額（WTP）の分析までを一続きで行えます。<a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>（Rの公式のパッケージ公開サイト）から入手できます。</p>
+<div class="get-box">
+<a class="btn-primary" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRANで入手</a>
+<div class="install-line"><code id="install-cmd">install.packages(<wbr>"FactorialSurvey")</code><button type="button" class="copy-btn" data-target="install-cmd" data-done="コピーしました">コピー</button></div>
+<p class="get-note"><strong>2026年11月20日</strong>にCRANに登録されました（バージョン0.3.0）。→ <a href="fs-update-2026-11.html">11月2日の更新のお知らせ（変更点と使い方）</a></p>
+</div>
+<div class="btns btns-sub">
 <a class="btn" href="https://cran.r-project.org/web/packages/FactorialSurvey/vignettes/FactorialSurvey.html" rel="noopener" target="_blank">解説（英語）</a>
 <a class="btn" href="https://github.com/tanakak/FactorialSurvey" rel="noopener" target="_blank">GitHub</a>
 <a class="btn" href="https://github.com/tanakak/FactorialSurvey/issues" rel="noopener" target="_blank">Issues</a>
@@ -119,6 +122,17 @@ fs_mwtp(fit, price = "price")</code></pre>
   <li><span class="me">Tanaka, K.</span>, Dill, J., McNeil, N., Geller, R., &amp; Kondo, N. (2027). What Are Safer Streets Worth? Bridging Resident Preferences and Policy Design in Traffic Calming. <em>Transportation Research Part A: Policy and Practice</em>, 215, 105293. <a class="doi" href="https://doi.org/10.1016/j.tra.2026.105293" rel="noopener" target="_blank">DOI</a></li>
 </ul>
 </section>
+<section id="history">
+<h2>開発の経緯</h2>
+<p>FactorialSurvey は、2024年に災害分野で要因サーベイ実験を始めたことをきっかけに作り始めました。実験の計画づくり、実施前の検証（必要な回答者数や検出力の確認）、推定と支払意思額の分析には、それぞれ別のパッケージを組み合わせる必要がありました。これらを一続きで扱えるパッケージが見当たらなかったため、要因サーベイ実験に必要な手順を一つにまとめることにしました。</p>
+<p>もう一つの特徴は、評価の対象がもつ金銭的な価値を求められることです。経済学で使われる支払意思額（WTP）の考え方を要因サーベイ実験に取り入れ、属性ごとの価値と、場面全体の価値を推定できるようにしました。そのため、企業のマーケティングや自治体の政策づくりなど、まだ世に出ていないサービスや政策の潜在的な需要を見積もる場面でも使えます。今後も機能を加えながら、改善を続けていく予定です。</p>
+<ul class="timeline">
+<li><span class="when">2024年</span>災害分野の要因サーベイ実験を始め、開発に着手</li>
+<li><span class="when">2025年</span>GitHub で最初の版を公開。支払意思額の推定方法をワーキングペーパーにまとめる</li>
+<li><span class="when">2026年11月</span>開発版（0.2.0.9000）で、計画づくりから支払意思額までを一つのパッケージで扱えるように</li>
+<li><span class="when">2026年11月20日</span>CRAN に登録（バージョン0.3.0）</li>
+</ul>
+</section>
 <section id="status">
 <h2>バージョンと問い合わせ</h2>
 <div class="cards">
@@ -134,5 +148,18 @@ fs_mwtp(fit, price = "price")</code></pre>
 </footer>
 
 <script data-goatcounter="https://tanakak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.querySelectorAll(".copy-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var el = document.getElementById(b.getAttribute("data-target")); if(!el) return;
+    var txt = el.textContent, label = b.textContent;
+    function done(){ b.textContent = b.getAttribute("data-done"); setTimeout(function(){ b.textContent = label; }, 1600); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function(){}); return; }
+    } catch(e) {}
+    try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); done(); } catch(e) {}
+  });
+});
+</script>
 </body>
 </html>

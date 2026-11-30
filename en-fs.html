@@ -61,10 +61,13 @@
 <main>
 
 <h1 class="page-title">FactorialSurvey <span class="muted" style="font-size:1rem;font-weight:600;">R package</span></h1>
-<p class="lead"><strong>FactorialSurvey</strong> is an R toolkit for <em>factorial survey experiments (FSE)</em>—a vignette-based approach to measure preferences and intentions. It supports a practical workflow from <strong>D-efficient design</strong> and <strong>power analysis</strong> through <strong>estimation</strong> to <strong>WTP analysis</strong>. It is available on CRAN.</p>
-<div class="notice"><strong>November 20, 2026</strong> FactorialSurvey 0.3.0 is now on CRAN. Install it with <code>install.packages("FactorialSurvey")</code>. → <a href="https://github.com/tanakak/FactorialSurvey/blob/master/NEWS.md" rel="noopener" target="_blank">What's new</a></div>
-<div class="btns" style="margin-top:.8rem;">
-  <a class="btn" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>
+<p class="lead"><strong>FactorialSurvey</strong> is an R toolkit for <em>factorial survey experiments (FSE)</em>—a vignette-based approach to measure preferences and intentions. It supports a practical workflow from <strong>D-efficient design</strong> and <strong>power analysis</strong> through <strong>estimation</strong> to <strong>WTP analysis</strong>. It is available on <a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>.</p>
+<div class="get-box">
+  <a class="btn-primary" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">Get it on CRAN</a>
+  <div class="install-line"><code id="install-cmd">install.packages(<wbr>"FactorialSurvey")</code><button type="button" class="copy-btn" data-target="install-cmd" data-done="Copied">Copy</button></div>
+  <p class="get-note"><strong>November 20, 2026</strong> — version 0.3.0 released on CRAN. → <a href="https://github.com/tanakak/FactorialSurvey/blob/master/NEWS.md" rel="noopener" target="_blank">What's new</a></p>
+</div>
+<div class="btns btns-sub">
   <a class="btn" href="https://cran.r-project.org/web/packages/FactorialSurvey/vignettes/FactorialSurvey.html" rel="noopener" target="_blank">Getting started</a>
   <a class="btn" href="https://github.com/tanakak/FactorialSurvey" rel="noopener" target="_blank">GitHub</a>
   <a class="btn" href="https://github.com/tanakak/FactorialSurvey/issues" rel="noopener" target="_blank">Issues</a>
@@ -125,6 +128,18 @@ fs_mwtp(fit, price = "price")</code></pre>
 </ul>
 </section>
 
+<section id="history">
+<h2>How it started</h2>
+<p>FactorialSurvey grew out of survey experiments on disaster risk that began in 2024. Designing an experiment, checking it before fielding (sample size and power), and estimating models and willingness to pay each required a different package, and none covered the whole workflow of a factorial survey experiment. The package brings these steps together.</p>
+<p>Another distinctive feature is that it puts a monetary value on what respondents evaluate. The package brings willingness to pay (WTP), a concept widely used in economics, into factorial survey experiments, and estimates both the value of each attribute and the value of a whole scenario. This makes it useful wherever the potential demand for services or policies that do not yet exist needs to be gauged, for example in business marketing or in local policy design. Development continues, with more features planned.</p>
+<ul class="timeline">
+  <li><span class="when">2024</span>Factorial survey experiments on disaster risk begin; development starts</li>
+  <li><span class="when">2025</span>First public version on GitHub; working paper on WTP estimation (SSRN)</li>
+  <li><span class="when">November 2026</span>Development version 0.2.0.9000 covers the full workflow, from design to WTP</li>
+  <li><span class="when">November 20, 2026</span>Released on CRAN (version 0.3.0)</li>
+</ul>
+</section>
+
 <section id="status">
 <h2>Version and support</h2>
 <div class="cards">
@@ -141,5 +156,18 @@ fs_mwtp(fit, price = "price")</code></pre>
 </footer>
 
 <script data-goatcounter="https://tanakak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.querySelectorAll(".copy-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var el = document.getElementById(b.getAttribute("data-target")); if(!el) return;
+    var txt = el.textContent, label = b.textContent;
+    function done(){ b.textContent = b.getAttribute("data-done"); setTimeout(function(){ b.textContent = label; }, 1600); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function(){}); return; }
+    } catch(e) {}
+    try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); done(); } catch(e) {}
+  });
+});
+</script>
 </body>
 </html>
