@@ -154,11 +154,11 @@ p{ margin: .6rem 0; }
   margin-bottom: .35rem; line-height: 1.7;
 }
 .pubs .me{ font-weight: 700; }
-.pubs a.doi, .news-list a.doi{
+a.doi, .pubs a.doi, .news-list a.doi{
   font-size: .8rem; font-weight: 600; text-decoration: none;
   border: 1px solid #cfe0f5; border-radius: 4px; padding: 0 6px; margin-left: 4px; white-space: nowrap;
 }
-.pubs a.doi:hover, .news-list a.doi:hover{ background: #f2f7fd; }
+a.doi:hover, .pubs a.doi:hover, .news-list a.doi:hover{ background: #f2f7fd; }
 .year{ font-weight: 800; color: var(--accent-deep); font-size: 1rem; margin: 1.4rem 0 .4rem; }
 
 /* ---- Tags / badges ---- */
@@ -373,3 +373,67 @@ h2 .h-link{ color: inherit; text-decoration: none; }
 .timeline li::before{ content: ""; position: absolute; left: -6px; top: .7rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .timeline .when{ display: inline-block; min-width: 10.5em; padding-right: .8em; font-weight: 700; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px){ .timeline .when{ display: block; min-width: 0; padding-right: 0; } .install-line{ width: 100%; } .install-line code{ flex: 1; white-space: normal; font-size: .82rem; } }
+
+/* ---- Theme cards (home pages, ja/en) — moved from en.html 2026-12 ---- */
+.themes{ display: grid; grid-template-columns: 1fr; gap: 16px; margin: 1.2rem 0 1rem; }
+@media (min-width: 720px){ .themes{ grid-template-columns: 1fr 1fr; } }
+.tcard{ --c: var(--accent-deep); --soft: var(--accent-soft); --line: #bfeadd;
+  border: 1px solid var(--rule); border-top: 5px solid var(--c); border-radius: 10px;
+  padding: 16px 18px 14px; background: #fff; display: flex; flex-direction: column; }
+.tcard.rc{ --c: #1f5fa8; --soft: #eaf2fd; --line: #cddff7; }
+.tcard.ad{ --c: #c27400; --soft: #fff4e5; --line: #f6dcb3; }
+.tcard.gi{ --c: #077a5d; --soft: #f0fdf9; --line: #bfeadd; }
+.tcard.st{ --c: #5b3fa0; --soft: #f4effc; --line: #ded2f4; }
+.tcard h3 a{ color: inherit; text-decoration: none; }
+.tcard h3{ color: var(--c); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .35rem; }
+.tcard .tq{ font-weight: 800; font-size: 1.08rem; line-height: 1.45; margin: 0 0 .7rem; color: #111; text-wrap: balance; }
+.tcard .kf{ background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 .7rem; font-size: .93rem; line-height: 1.7; color: #222; flex: 1; }
+.tcard .kf b{ display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin-bottom: .15rem; }
+.tcard .src{ margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.55; }
+.tcard .src a{ font-weight: 600; text-decoration: none; }
+
+.partners{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 1.2rem 0 0; font-size: .88rem; }
+.partners .lbl{ font-weight: 700; color: var(--muted); margin-right: 4px; }
+.partners span.p{ background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+.jp-more{ font-size: .88rem; color: var(--muted); margin-top: .8rem; }
+:lang(ja) .tcard h3{ text-transform: none; letter-spacing: .02em; font-size: .88rem; }
+:lang(ja) .tcard .kf b{ text-transform: none; letter-spacing: .04em; font-size: .76rem; }
+:lang(ja) .tcard .tq{ font-size: 1.04rem; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---- Research page: one color per theme (same as members / home cards) ---- */
+.theme{ --c: var(--accent); --cd: var(--accent-deep); --soft: var(--accent-soft); --line: #bfeadd; }
+#risk-communication{ --c: #2f6fc6; --cd: #1f5fa8; --soft: #eaf2fd; --line: #cddff7; }
+#adaptation{ --c: #d98200; --cd: #9a5a00; --soft: #fff4e5; --line: #f6dcb3; }
+#green-infrastructure{ --c: #0aa77f; --cd: #077a5d; --soft: #f0fdf9; --line: #bfeadd; }
+#streets{ --c: #7356c0; --cd: #5b3fa0; --soft: #f4effc; --line: #ded2f4; }
+.theme > h2{ border-left-color: var(--c); }
+.theme .bar, .theme .seg.a, .theme .legend .key.a{ background: var(--c); }
+.theme .diverging .bar.ns{ background: var(--line); }
+.theme .papers li{ border-left-color: var(--line); }
+.theme .papers .finding .lbl{ color: var(--cd); background: var(--soft); border-color: var(--line); }
+
+/* ---- Japanese typography: tighten full-width punctuation in labels and headings ---- */
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .yr, :lang(ja) .tl, :lang(ja) .btn,
+:lang(ja) .papers .finding .lbl, :lang(ja) .tcard .tq, :lang(ja) .fig-title, :lang(ja) .join-title{ font-feature-settings: "palt"; }
+
+/* ---- Keep short phrases from breaking mid-word ---- */
+.nw{ white-space: nowrap; }
+
+/* ---- Profile page: dated lists with an aligned date column ---- */
+.cv.dated li{ display: grid; grid-template-columns: 12.5em 1fr; gap: 0 1em; }
+.cv.dated .y{ color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 600px){
+  .cv.dated li{ display: block; padding: .3rem 0; }
+  .cv.dated .y{ display: block; font-size: .85rem; line-height: 1.4; }
+}
+
+/* ---- Call for students: practical details ---- */
+.join-how{ margin: .7rem 0 .6rem; padding: 10px 14px; background: #fff; border: 1px solid #bfeadd; border-radius: 8px; }
+.join-how dt{ font-weight: 700; color: var(--accent-deep); font-size: .92rem; margin-top: .35rem; }
+.join-how dt:first-child{ margin-top: 0; }
+.join-how dd{ margin: 0; font-size: .95rem; line-height: 1.7; }
+:lang(ja) #research .question .q{ word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---- Student co-authors (publications) ---- */
+.stu{ text-decoration: underline; text-decoration-color: #7fd1b5; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.stu-note{ font-size: .85rem; color: var(--muted); margin: -.4rem 0 .4rem; }

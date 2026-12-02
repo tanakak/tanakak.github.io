@@ -23,27 +23,6 @@
   #about .profile .aff2{ font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 0 0 .8rem; }
   #about .profile .bio{ margin: 0 0 .9rem; }
 
-  .themes{ display: grid; grid-template-columns: 1fr; gap: 16px; margin: 1.2rem 0 1rem; }
-  @media (min-width: 720px){ .themes{ grid-template-columns: 1fr 1fr; } }
-  .tcard{ --c: var(--accent-deep); --soft: var(--accent-soft); --line: #bfeadd;
-    border: 1px solid var(--rule); border-top: 5px solid var(--c); border-radius: 10px;
-    padding: 16px 18px 14px; background: #fff; display: flex; flex-direction: column; }
-  .tcard.rc{ --c: #1f5fa8; --soft: #eaf2fd; --line: #cddff7; }
-  .tcard.ad{ --c: #c27400; --soft: #fff4e5; --line: #f6dcb3; }
-  .tcard.gi{ --c: #077a5d; --soft: #f0fdf9; --line: #bfeadd; }
-  .tcard.st{ --c: #5b3fa0; --soft: #f4effc; --line: #ded2f4; }
-  .tcard h3 a{ color: inherit; text-decoration: none; }
-  .tcard h3{ color: var(--c); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .35rem; }
-  .tcard .tq{ font-weight: 800; font-size: 1.08rem; line-height: 1.45; margin: 0 0 .7rem; color: #111; text-wrap: balance; }
-  .tcard .kf{ background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 .7rem; font-size: .93rem; line-height: 1.7; color: #222; flex: 1; }
-  .tcard .kf b{ display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin-bottom: .15rem; }
-  .tcard .src{ margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.55; }
-  .tcard .src a{ font-weight: 600; text-decoration: none; }
-
-  .partners{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 1.2rem 0 0; font-size: .88rem; }
-  .partners .lbl{ font-weight: 700; color: var(--muted); margin-right: 4px; }
-  .partners span.p{ background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
-  .jp-more{ font-size: .88rem; color: var(--muted); margin-top: .8rem; }
 
   #publications .pubs li{ padding: .2rem 0 .2rem 14px; margin-bottom: .3rem; line-height: 1.6; font-size: .95rem; }
   #publications h3{ margin: 1.2rem 0 .4rem; }
@@ -122,7 +101,7 @@
 
 <header>
   <p class="brand"><a href="en.html">Tanaka Laboratory</a></p>
-  <p class="tagline">Environmental Economics · Climate and Disaster Risk · Data Science</p>
+  <p class="tagline"><span class="nw">Environmental Economics</span> · <span class="nw">Climate and Disaster Risk</span> · <span class="nw">Data Science</span></p>
 </header>
 
 <nav>
@@ -283,6 +262,13 @@
   <div class="notice join">
     <p class="join-title">Prospective students</p>
     <p>Many of our graduate students come from outside Japan, and supervision and thesis examination can be conducted in English. So far, 13 master’s and 3 doctoral degrees have been completed in the lab, plus 2 doctorates by dissertation. If you are interested in testing questions on disaster risk, climate adaptation, green infrastructure or urban mobility with data, please get in touch by email.</p>
+    <dl class="join-how">
+      <dt>Admission</dt>
+      <dd>Graduate students enter through Shiga University’s entrance examinations (<a href="https://www.shiga-u.ac.jp/admission/examination_info/guideline/" rel="noopener" target="_blank">application guidelines</a>, in Japanese). Please contact us by email before you apply.</dd>
+      <dt>What to include in your email</dt>
+      <dd>Your current affiliation and background, the question you would like to study (a few lines), and when you hope to start.</dd>
+    </dl>
+    <p>Email: tanakak [at] biwako.shiga-u.ac.jp</p>
   </div>
 </section>
 

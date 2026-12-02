@@ -19,6 +19,7 @@ for it in root.iter("item"):
     d = parsedate_to_datetime(it.findtext("pubDate"))
     desc = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
     desc = re.sub(r"\s+", " ", desc).strip()
+    desc = re.sub(r"\s*続きをみる$", "", desc)  # noteが末尾に付ける文言を除く
     items.append({
         "title": title,
         "link": link,
