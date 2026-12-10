@@ -29,8 +29,8 @@
  "description": "An R package for designing and analyzing factorial survey (vignette) experiments, from D-efficient design and power analysis to estimation and willingness-to-pay analysis.",
  "programmingLanguage": "R",
  "runtimePlatform": "R (>= 4.1)",
- "softwareVersion": "0.3.0",
- "datePublished": "2026-11-20",
+ "softwareVersion": "0.4.0",
+ "datePublished": "2026-12-07",
  "license": "https://opensource.org/licenses/MIT",
  "codeRepository": "https://github.com/tanakak/FactorialSurvey",
  "url": "https://CRAN.R-project.org/package=FactorialSurvey",
@@ -65,7 +65,7 @@
 <div class="get-box">
   <a class="btn-primary" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">Get it on CRAN</a>
   <div class="install-line"><code id="install-cmd">install.packages(<wbr>"FactorialSurvey")</code><button type="button" class="copy-btn" data-target="install-cmd" data-done="Copied">Copy</button></div>
-  <p class="get-note"><strong>November 20, 2026</strong> — version 0.3.0 released on CRAN. → <a href="https://github.com/tanakak/FactorialSurvey/blob/master/NEWS.md" rel="noopener" target="_blank">What's new</a></p>
+  <p class="get-note"><strong>December 7, 2026</strong> — version 0.4.0 released on CRAN, adding response import and screening, respondent random intercepts and WTP by respondent group. Code written for 0.3.0 runs unchanged. → <a href="https://cran.r-project.org/web/packages/FactorialSurvey/news/news.html" rel="noopener" target="_blank">What's new</a></p>
 </div>
 <div class="btns btns-sub">
   <a class="btn" href="https://cran.r-project.org/web/packages/FactorialSurvey/vignettes/FactorialSurvey.html" rel="noopener" target="_blank">Getting started</a>
@@ -78,11 +78,11 @@
 <h2>Features</h2>
 <div class="cards">
   <div class="card"><h4>Design</h4><p>Build D-efficient sets of vignettes with <code>fs_defficient()</code>. <code>fs_efficiency()</code> and <code>fs_design_eval()</code> report D- and A-efficiency for any design, including one built elsewhere.</p></div>
-  <div class="card"><h4>Fielding</h4><p>Render vignettes as text with <code>fs_vignette_text()</code>, assign blocks and carryover-balanced orders with <code>fs_assign()</code>, and write them out for survey platforms with <code>fs_export()</code>.</p></div>
+  <div class="card"><h4>Fielding and responses</h4><p>Render vignettes as text with <code>fs_vignette_text()</code>, assign blocks and carryover-balanced orders with <code>fs_assign()</code>, and write them out for survey platforms with <code>fs_export()</code>. Bring the returned responses into long format with <code>fs_responses()</code> and screen them for straight-lining and speeding with <code>fs_check_responses()</code>.</p></div>
   <div class="card"><h4>Sample size</h4><p>Simulate the survey before fielding with <code>fs_power()</code> and <code>fs_simulate_ratings()</code> to see how often each effect would be detected and how precise WTP would be.</p></div>
-  <div class="card"><h4>Estimation</h4><p>Beta regression for bounded ratings such as 0–10 scales (<code>fs_betareg()</code>) and logit for yes/no responses (<code>fs_logit()</code>), with standard errors clustered by respondent (<code>cluster = ~ id</code>). <code>summary()</code> reports fit statistics and average marginal effects.</p></div>
-  <div class="card"><h4>Willingness to pay</h4><p>Marginal WTP for each attribute with <code>fs_mwtp()</code>, and expected WTP for complete scenarios with <code>fs_ewtp()</code>. Expected WTP is computed with WTP truncated at zero. Intervals by the delta method, Krinsky–Robb or Fieller.</p></div>
-  <div class="card"><h4>Plots</h4><p><code>plot()</code> methods for models, WTP and power results, built on ggplot2, with <code>theme_fs()</code> for black-and-white print.</p></div>
+  <div class="card"><h4>Estimation</h4><p>Beta regression for bounded ratings such as 0–10 scales (<code>fs_betareg()</code>) and logit for yes/no responses (<code>fs_logit()</code>), with standard errors clustered by respondent or a respondent random intercept (<code>random = ~ id</code>). <code>summary()</code> reports fit statistics and average marginal effects, and <code>predict()</code> gives expected ratings for any combination of levels.</p></div>
+  <div class="card"><h4>Willingness to pay</h4><p>Marginal WTP for each attribute with <code>fs_mwtp()</code>, and expected WTP for complete scenarios with <code>fs_ewtp()</code>. Expected WTP is computed with WTP truncated at zero. Intervals by the delta method, Krinsky–Robb or Fieller. With <code>by</code>, WTP for each group of respondents and the differences between groups.</p></div>
+  <div class="card"><h4>Plots and tables</h4><p><code>plot()</code> methods for models, WTP and power results, built on ggplot2, with <code>theme_fs()</code> for black-and-white print. <code>tidy()</code> and <code>glance()</code> return results as data frames for broom and modelsummary.</p></div>
 </div>
 </section>
 
@@ -103,11 +103,11 @@ remotes::install_github("tanakak/FactorialSurvey")</code></pre>
 
 # 'bento': 48 students rated 8 lunch-box vignettes on a 0-10 scale
 fit &lt;- fs_betareg(rating ~ main + side + info + price, data = bento,
-                  cluster = ~ respondent, compute_me = FALSE)
+                  price = "price", compute_me = FALSE)
 summary(fit)
 
 # Marginal willingness to pay (yen) for each attribute
-fs_mwtp(fit, price = "price")</code></pre>
+fs_mwtp(fit)</code></pre>
 <ul>
   <li>Each function is documented in the <a href="https://cran.r-project.org/web/packages/FactorialSurvey/FactorialSurvey.pdf" rel="noopener" target="_blank">reference manual (PDF)</a>.</li>
   <li>To start from raw survey files—reading a CSV and reshaping it for analysis—see <a href="https://github.com/tanakak/fs/blob/main/fs_demo.R" rel="noopener" target="_blank">fs_demo.R</a> on GitHub.</li>
@@ -119,7 +119,7 @@ fs_mwtp(fit, price = "price")</code></pre>
 <h2>Citation</h2>
 <p>If you use the package, please cite both the package and the working paper that describes its methods. The package citation is also shown by <code>citation("FactorialSurvey")</code> in R.</p>
 <ul class="pubs">
-  <li><span class="me">Tanaka, K.</span> (2026). FactorialSurvey: Design and Analysis of Factorial Survey (Vignette) Experiments. R package version 0.3.0. <a class="doi" href="https://doi.org/10.32614/CRAN.package.FactorialSurvey" rel="noopener" target="_blank">DOI</a></li>
+  <li><span class="me">Tanaka, K.</span> (2026). FactorialSurvey: Design and Analysis of Factorial Survey (Vignette) Experiments. R package version 0.4.0. <a class="doi" href="https://doi.org/10.32614/CRAN.package.FactorialSurvey" rel="noopener" target="_blank">DOI</a></li>
   <li><span class="me">Tanaka, K.</span> (2025). A Unified Framework for Estimating Willingness to Pay Using Factorial Survey Experiments. SSRN Working Paper. <a class="doi" href="https://dx.doi.org/10.2139/ssrn.5238343" rel="noopener" target="_blank">SSRN</a></li>
 </ul>
 <p class="muted">For an application of expected WTP for complete policy scenarios (<code>fs_ewtp()</code>), see:</p>
@@ -137,13 +137,14 @@ fs_mwtp(fit, price = "price")</code></pre>
   <li><span class="when">2025</span>First public version on GitHub; working paper on WTP estimation (SSRN)</li>
   <li><span class="when">November 2026</span>Development version 0.2.0.9000 covers the full workflow, from design to WTP</li>
   <li><span class="when">November 20, 2026</span>Released on CRAN (version 0.3.0)</li>
+  <li><span class="when">December 7, 2026</span>Version 0.4.0 adds response import and screening, random intercepts and WTP by respondent group</li>
 </ul>
 </section>
 
 <section id="status">
 <h2>Version and support</h2>
 <div class="cards">
-  <div class="card"><h4>Package</h4><p>Current version: 0.3.0 (<a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>, released November 20, 2026)<br/>Requires: R 4.1 or later<br/>License: MIT</p></div>
+  <div class="card"><h4>Package</h4><p>Current version: 0.4.0 (<a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>, released December 7, 2026)<br/>Requires: R 4.1 or later<br/>License: MIT</p></div>
   <div class="card"><h4>Support</h4><p>Bug reports and feature requests: please open a ticket on <a href="https://github.com/tanakak/FactorialSurvey/issues" rel="noopener" target="_blank">GitHub Issues</a>.</p></div>
 </div>
 </section>

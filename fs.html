@@ -29,8 +29,8 @@
  "description": "An R package for designing and analyzing factorial survey (vignette) experiments, from D-efficient design and power analysis to estimation and willingness-to-pay analysis.",
  "programmingLanguage": "R",
  "runtimePlatform": "R (>= 4.1)",
- "softwareVersion": "0.3.0",
- "datePublished": "2026-11-20",
+ "softwareVersion": "0.4.0",
+ "datePublished": "2026-12-07",
  "license": "https://opensource.org/licenses/MIT",
  "codeRepository": "https://github.com/tanakak/FactorialSurvey",
  "url": "https://CRAN.R-project.org/package=FactorialSurvey",
@@ -64,7 +64,7 @@
 <div class="get-box">
 <a class="btn-primary" href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRANで入手</a>
 <div class="install-line"><code id="install-cmd">install.packages(<wbr>"FactorialSurvey")</code><button type="button" class="copy-btn" data-target="install-cmd" data-done="コピーしました">コピー</button></div>
-<p class="get-note"><strong>2026年11月20日</strong>にCRANに登録されました（バージョン0.3.0）。→ <a href="fs-update-2026-11.html">11月2日の更新のお知らせ（変更点と使い方）</a></p>
+<p class="get-note"><strong>2026年12月7日</strong>にバージョン0.4.0を公開しました。回収した回答の取り込みと点検、回答者ごとのランダム切片、グループ別の支払意思額などが加わりました。0.3.0で書いたコードはそのまま動きます。→ <a href="https://cran.r-project.org/web/packages/FactorialSurvey/news/news.html" rel="noopener" target="_blank">変更点（NEWS、英語）</a></p>
 </div>
 <div class="btns btns-sub">
 <a class="btn" href="https://cran.r-project.org/web/packages/FactorialSurvey/vignettes/FactorialSurvey.html" rel="noopener" target="_blank">解説（英語）</a>
@@ -76,11 +76,11 @@
 <h2>主な機能</h2>
 <div class="cards">
 <div class="card"><h4>計画づくり</h4><p><code>fs_defficient()</code> で、D効率的なビネットの組み合わせを作ります。<code>fs_efficiency()</code> と <code>fs_design_eval()</code> は、ほかのツールで作った計画も含めて、D効率とA効率を示します。</p></div>
-<div class="card"><h4>調査での配布</h4><p><code>fs_vignette_text()</code> でビネットを文章にし、<code>fs_assign()</code> でブロックと提示順（順序の影響が偏らないもの）を割り当て、<code>fs_export()</code> で調査システム向けに書き出します。</p></div>
+<div class="card"><h4>配布と回収</h4><p><code>fs_vignette_text()</code> でビネットを文章にし、<code>fs_assign()</code> でブロックと提示順（順序の影響が偏らないもの）を割り当て、<code>fs_export()</code> で調査システム向けに書き出します。回収した回答は <code>fs_responses()</code> で分析用の形に並べ替え、<code>fs_check_responses()</code> で回答の質（同じ点数の連続や、短すぎる回答時間）を確かめられます。</p></div>
 <div class="card"><h4>標本サイズ</h4><p>実施の前に <code>fs_power()</code> と <code>fs_simulate_ratings()</code> で調査を模擬し、それぞれの効果をどのくらいの確率で検出できるか、WTPをどの程度の精度で推定できるかを確かめます。</p></div>
-<div class="card"><h4>推定</h4><p>0〜10点のように上限と下限のある評価にはベータ回帰（<code>fs_betareg()</code>）、はい・いいえの回答にはロジット（<code>fs_logit()</code>）を使います。標準誤差は回答者ごとにクラスター化できます（<code>cluster = ~ id</code>）。<code>summary()</code> で適合度と平均限界効果を表示します。</p></div>
-<div class="card"><h4>支払意思額</h4><p><code>fs_mwtp()</code> で属性ごとの限界WTPを、<code>fs_ewtp()</code> で場面全体の期待WTPを求めます。期待WTPは、WTPがマイナスにならないものとして計算します。信頼区間はデルタ法、Krinsky–Robb 法、Fieller 法から選べます。</p></div>
-<div class="card"><h4>図</h4><p>推定結果、WTP、検出力の結果には <code>plot()</code> があります（ggplot2 を使用）。白黒で印刷するためのテーマ <code>theme_fs()</code> も用意しています。</p></div>
+<div class="card"><h4>推定</h4><p>0〜10点のように上限と下限のある評価にはベータ回帰（<code>fs_betareg()</code>）、はい・いいえの回答にはロジット（<code>fs_logit()</code>）を使います。標準誤差は回答者ごとにクラスター化でき、回答者ごとのランダム切片も入れられます（<code>random = ~ id</code>）。<code>summary()</code> で適合度と平均限界効果を、<code>predict()</code> で任意の組み合わせの予測値を示します。</p></div>
+<div class="card"><h4>支払意思額</h4><p><code>fs_mwtp()</code> で属性ごとの限界WTPを、<code>fs_ewtp()</code> で場面全体の期待WTPを求めます。期待WTPは、WTPがマイナスにならないものとして計算します。信頼区間はデルタ法、Krinsky–Robb 法、Fieller 法から選べます。<code>by</code> で、回答者の属性（年齢層など）ごとのWTPとその差も求められます。</p></div>
+<div class="card"><h4>図と表</h4><p>推定結果、WTP、検出力の結果には <code>plot()</code> があります（ggplot2 を使用）。白黒で印刷するためのテーマ <code>theme_fs()</code> も用意しています。<code>tidy()</code> と <code>glance()</code> で結果を表にでき、modelsummary で論文用の表も作れます。</p></div>
 </div>
 </section>
 <section id="install">
@@ -99,11 +99,11 @@ remotes::install_github("tanakak/FactorialSurvey")</code></pre>
 
 # 'bento': 48 students rated 8 lunch-box vignettes on a 0-10 scale
 fit &lt;- fs_betareg(rating ~ main + side + info + price, data = bento,
-                  cluster = ~ respondent, compute_me = FALSE)
+                  price = "price", compute_me = FALSE)
 summary(fit)
 
 # Marginal willingness to pay (yen) for each attribute
-fs_mwtp(fit, price = "price")</code></pre>
+fs_mwtp(fit)</code></pre>
 <ul>
   <li>関数ごとの説明は <a href="https://cran.r-project.org/web/packages/FactorialSurvey/FactorialSurvey.pdf" rel="noopener" target="_blank">リファレンスマニュアル（PDF、英語）</a> にあります。</li>
   <li>調査で集めたCSVを読み込み、分析できる形に並べ替えるところから試したい場合は、<a href="https://github.com/tanakak/fs/blob/main/fs_demo.R" rel="noopener" target="_blank">fs_demo.R</a>（GitHub）を使ってください。</li>
@@ -114,7 +114,7 @@ fs_mwtp(fit, price = "price")</code></pre>
 <h2>引用のしかた</h2>
 <p>パッケージを使った研究では、パッケージと、その方法をまとめたワーキングペーパーを引用してください。パッケージの引用情報は、R で <code>citation("FactorialSurvey")</code> と入力しても表示されます。</p>
 <ul class="pubs">
-  <li><span class="me">Tanaka, K.</span> (2026). FactorialSurvey: Design and Analysis of Factorial Survey (Vignette) Experiments. R package version 0.3.0. <a class="doi" href="https://doi.org/10.32614/CRAN.package.FactorialSurvey" rel="noopener" target="_blank">DOI</a></li>
+  <li><span class="me">Tanaka, K.</span> (2026). FactorialSurvey: Design and Analysis of Factorial Survey (Vignette) Experiments. R package version 0.4.0. <a class="doi" href="https://doi.org/10.32614/CRAN.package.FactorialSurvey" rel="noopener" target="_blank">DOI</a></li>
   <li><span class="me">Tanaka, K.</span> (2025). A Unified Framework for Estimating Willingness to Pay Using Factorial Survey Experiments. SSRN Working Paper. <a class="doi" href="https://dx.doi.org/10.2139/ssrn.5238343" rel="noopener" target="_blank">SSRN</a></li>
 </ul>
 <p class="muted">政策シナリオ全体の期待WTP（<code>fs_ewtp()</code>）を使った分析の例は、次の論文にあります。</p>
@@ -131,12 +131,13 @@ fs_mwtp(fit, price = "price")</code></pre>
 <li><span class="when">2025年</span>GitHub で最初の版を公開。支払意思額の推定方法をワーキングペーパーにまとめる</li>
 <li><span class="when">2026年11月</span>開発版（0.2.0.9000）で、計画づくりから支払意思額までを一つのパッケージで扱えるように</li>
 <li><span class="when">2026年11月20日</span>CRAN に登録（バージョン0.3.0）</li>
+<li><span class="when">2026年12月7日</span>バージョン0.4.0。回収した回答の取り込みと点検、ランダム切片、グループ別の支払意思額などを追加</li>
 </ul>
 </section>
 <section id="status">
 <h2>バージョンと問い合わせ</h2>
 <div class="cards">
-<div class="card"><h4>パッケージ</h4><p>現在のバージョン：0.3.0（<a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>、2026年11月20日公開）<br/>動作環境：R 4.1以上<br/>ライセンス：MIT</p></div>
+<div class="card"><h4>パッケージ</h4><p>現在のバージョン：0.4.0（<a href="https://CRAN.R-project.org/package=FactorialSurvey" rel="noopener" target="_blank">CRAN</a>、2026年12月7日公開）<br/>動作環境：R 4.1以上<br/>ライセンス：MIT</p></div>
 <div class="card"><h4>問い合わせ</h4><p>不具合の報告や機能の要望は、<a href="https://github.com/tanakak/FactorialSurvey/issues" rel="noopener" target="_blank">GitHub Issues</a> にお寄せください。</p></div>
 </div>
 </section>
