@@ -1,5 +1,11 @@
 [
  {
+  "title": "大学院留学・修士編：どこで、何年、いくらで学ぶか",
+  "link": "https://note.com/tanakak_lab/n/nb028809628d4",
+  "date": "2026年12月14日",
+  "desc": "前回は、今の世の中で大学院に留学する意味について書きました。当初は2本目を米国編、3本目を欧州編とする予定でしたが、修士…"
+ },
+ {
   "title": "今の世の中で大学院留学することの意味",
   "link": "https://note.com/tanakak_lab/n/n7eed05b34433",
   "date": "2026年12月10日",
@@ -22,11 +28,5 @@
   "link": "https://note.com/tanakak_lab/n/ne44c1e8bf2ee",
   "date": "2026年11月22日",
   "desc": "「科学は事実で作られる。家が石で作られるように。しかし、事実を集めただけでは科学にならない。石を積み上げただけでは家にな…"
- },
- {
-  "title": "【CRAN公開】要因サーベイ実験のRパッケージ「FactorialSurvey」",
-  "link": "https://note.com/tanakak_lab/n/ned98a27ba83a",
-  "date": "2026年11月21日",
-  "desc": "研究室で開発を続けてきたRパッケージ FactorialSurvey が、2026年11月20日にCRAN（Rの公式のパ…"
  }
 ]
