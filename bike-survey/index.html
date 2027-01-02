@@ -1,27 +1,27 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>アンケート</title>
 <style>body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#fff}
 #top{max-width:760px;margin:0 auto;padding:12px 16px 0;display:none}video{width:100%;aspect-ratio:16/9;background:#000;display:block}
-#bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px}button{font-size:15px;padding:8px 14px}
+#cap{font-size:16px;font-weight:bold;line-height:1.6;padding-bottom:8px}#cap small{display:block;font-size:14px;font-weight:normal}#bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px}button{font-size:15px;padding:8px 14px}
 #f{display:block;width:100%;max-width:760px;margin:0 auto;border:0;height:900px}#f.hide{visibility:hidden}</style></head><body>
-<div id="top"><video id="v" muted playsinline preload="auto"></video><div id="bar"><span id="msg" role="status"></span><button id="again" hidden>もう一度見る</button></div></div>
+<div id="top"><div id="cap"></div><video id="v" muted playsinline preload="auto"></video><div id="bar"><span id="msg" role="status"></span><button id="again" hidden>もう一度見る</button></div></div>
 <iframe id="f" title="アンケート"></iframe>
 <script>
-const C={"form": "vX4594", "dir": "v/", "pages": [4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "sets": [["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"], ["V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20"], ["V21", "V22", "V23", "V24", "V25", "V26", "V27", "V28", "V29", "V30"], ["V31", "V32", "V33", "V34", "V35", "V36", "V37", "V38", "V39", "V40"]]};
+const C={"form": "vX4594", "dir": "v/", "pages": [7, 9, 10, 11, 12, 13, 14, 15, 16, 17], "sets": [["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"], ["V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20"], ["V21", "V22", "V23", "V24", "V25", "V26", "V27", "V28", "V29", "V30"], ["V31", "V32", "V33", "V34", "V35", "V36", "V37", "V38", "V39", "V40"]], "practice": {"page": 6, "file": "practice", "caption": "練習の動画<small>自転車のための路面の表示、停まっている車、車道の広さと車の多さ、歩道の人の多さ、縁石の低い部分に注目してください。</small>"}};
 const $=i=>document.getElementById(i),v=$("v"),f=$("f");
 const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 function draw(){const s=rnd(C.sets.length),o=C.sets[s].slice();for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}
  const h=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,"0")).join("");
  return{rid:h(5),set:s+1,start:new Date().toISOString(),order:o,seen:{}}}
-const key="fsv_"+C.form;let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}
+const key="fsv3_"+C.form;let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}
 if(!d){d=draw();save()}
 function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}}
 const q=new URLSearchParams({rid:d.rid,start:d.start});d.order.forEach((x,i)=>q.set("video"+(i+1),x));
 let cur=0;
 function ready(){f.classList.remove("hide");$("again").hidden=false;$("msg").textContent="下の質問にお答えください。"}
 function play(){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{$("msg").textContent="再生ボタンを押してください。";v.controls=true})}
-function show(page){window.__page=page;const k=C.pages.indexOf(page);window.scrollTo(0,0);
- if(k<0){cur=0;v.pause();$("top").style.display="none";f.classList.remove("hide");return}
- if(cur===k+1)return;cur=k+1;$("top").style.display="block";v.controls=false;v.src=C.dir+d.order[k]+".mp4";
+function show(page){window.__page=page;const k=C.pages.indexOf(page),pr=page===C.practice.page;window.scrollTo(0,0);
+ if(k<0&&!pr){cur=0;v.pause();$("top").style.display="none";f.classList.remove("hide");return}
+ const id=pr?"p":k+1;if(cur===id)return;cur=id;$("cap").innerHTML=pr?C.practice.caption:"動画 "+(k+1)+"本目／全"+C.pages.length+"本";$("top").style.display="block";v.controls=false;v.src=C.dir+(pr?C.practice.file:d.order[k])+".mp4";
  if(d.seen[cur])ready();else{f.classList.add("hide");$("again").hidden=true;$("msg").textContent="動画が終わると、質問が表示されます。"}
  play();
  if(d.order[k+1]){const n=document.createElement("link");n.rel="prefetch";n.href=C.dir+d.order[k+1]+".mp4";document.head.append(n)}}
